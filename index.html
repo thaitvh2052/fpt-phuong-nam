@@ -3641,6 +3641,31 @@ footer.foot-simple .foot-mai-photo-link:focus-visible{
  .brand small{white-space:normal!important}
 }
 </style>
+<style id="guide-menu-dan-deu-20261229">
+/* Menu Hướng dẫn nội bộ dàn đều hết bề ngang (anh 29/12/2026:
+   "menu hẹp, bên phải còn dư nhiều, canh lại mấy cái menu"):
+   ô Shopee bị ẩn mà lưới cũ vẫn 6/10 cột nên chừa cột trống
+   bên phải, các ô còn lại bị ép hẹp, chữ tràn ô. Nay đúng số
+   ô đang hiện: khách 5 ô, nội bộ 9 ô. Điện thoại: khách 5 ô
+   một hàng; nội bộ 5 + 4, hàng dưới tự giãn đầy khung, không
+   dư khoảng trống bên phải, chữ nằm một dòng trong ô. */
+#guideModal .guide-toc.ext{grid-template-columns:repeat(5,minmax(0,1fr))}
+#guideModal .guide-toc.int{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:760px){
+ #guideModal .guide-toc,#guideShopModal .guide-toc{
+  display:flex;flex-wrap:wrap;gap:5px;width:100%}
+ #guideModal .guide-toc a{flex:1 1 17%;min-width:0;
+  font-size:min(11.5px,3vw);letter-spacing:-.3px;
+  padding:6px 1px;min-height:54px;border-radius:10px}
+ #guideModal .guide-toc .gi{font-size:18px}
+ #guideModal .guide-toc.int .gi{font-size:18px}
+ #guideModal .guide-toc .gt{white-space:nowrap}
+ #guideShopModal .guide-toc a{flex:1 1 21%;min-width:0;
+  font-size:min(12px,3.2vw);letter-spacing:-.3px;
+  padding:6px 1px;min-height:54px;border-radius:10px}
+ #guideShopModal .guide-toc .gt{white-space:nowrap}
+}
+</style>
 <style id="logo-fpt-that-20261229">
 /* Logo FPT thật anh gửi (29/12/2026): dùng hình logo đỏ trắng
    đàng hoàng ở đầu trang, thẻ gói Internet, nội bộ và app, thay chữ tự vẽ. */
@@ -4173,8 +4198,8 @@ footer.foot-simple .foot-mai-photo-link:focus-visible{
   <div class="field" id="kpiRange" style="display:none">
    <label>Từ ngày — đến ngày</label>
    <div class="kpi-range-row"><input type="date" id="kpiFrom" aria-label="Từ ngày"><input type="date" id="kpiTo" aria-label="Đến ngày"></div></div>
-  <div class="field"><label for="kpiPlanSim">Kế hoạch gói Internet</label><input type="number" id="kpiPlanSim" value="100" min="0"></div>
-  <div class="field"><label for="kpiPlanFiber">Kế hoạch Fiber</label><input type="number" id="kpiPlanFiber" value="50" min="0"></div>
+  <div class="field"><label for="kpiPlanSim">Gói Internet</label><input type="number" id="kpiPlanSim" value="100" min="0"></div>
+  <div class="field"><label for="kpiPlanFiber">Fiber</label><input type="number" id="kpiPlanFiber" value="50" min="0"></div>
   <div class="field wide"><label for="kpiFile">Tải file Excel bán hàng <span class="kpi-file-cols">(cột: Ngày | Loại | Số lượng)</span></label><input type="file" id="kpiFile" accept=".xlsx,.xls,.csv"></div>
   </div>
   <div id="kpiOut" style="margin-top:16px"></div>
@@ -4673,7 +4698,7 @@ footer.foot-simple .foot-mai-photo-link:focus-visible{
     <h4><span class="guide-sec-ic" aria-hidden="true">🎯</span><span class="guide-sec-t">KPI</span></h4>
     <ul>
      <li>Chọn xem theo ngày, tuần, tháng, hoặc từ ngày đến ngày.</li>
-     <li>Nhập <b>Kế hoạch gói Internet</b> và <b>Kế hoạch Fiber</b>.</li>
+     <li>Nhập <b>Gói Internet</b> và <b>Fiber</b>.</li>
      <li>Nạp file Excel bán hàng, đúng 3 cột: <b>Ngày, Loại, Số lượng</b>.</li>
      <li>Xem kết quả và màu cột: xanh đạt, vàng tạm được, đỏ cảnh báo.</li>
     </ul>
@@ -5383,7 +5408,7 @@ function renderCombo(){
         +'<button type="button" class="detailbtn" aria-expanded="'+cOpen+'" aria-label="Chi tiết '+esc(i.name)+'">Chi tiết ▾</button>'
         +'<div class="more"><p>– '+esc(i.desc)+'</p>'
         +(i.qty!=null?'<p style="font-weight:800;color:'+(i.qty===0?"#c7500a":"var(--green)")+'">'+(i.qty===0?"Tạm ngưng":"Nhận đăng ký lắp đặt "+i.qty)+'</p>':'<p style="font-weight:800;color:var(--green)">Nhận đăng ký lắp đặt</p>')
-        +'<div class="p">Chỉ từ <b>'+(i.contact?"Giá liên hệ":fmt(i.price))+'</b> '+esc(i.unit)+'</div>'
+        +'<div class="p">'+(i.contact?'<b>Giá liên hệ</b>':'Chỉ từ <b>'+fmt(i.price)+'</b> '+esc(i.unit))+'</div>'
         +qtyHTML(i.id)
         +'<button class="pick'+(q>0?" on":"")+'" data-pick="'+i.id+'"'+(i.qty===0?" disabled":"")+'>'+(i.qty===0?"Tạm ngưng":(q>0?"Đã chọn ✓":"Chọn gói"))+'</button>'
         +'</div></div></div>';
@@ -9989,10 +10014,10 @@ body.vapp-open .vapp-slot .filter-panel{display:block!important}
         <button type="button" data-vapp-open="#kho-so">Gói Internet</button>
         <button type="button" data-vapp-open="#dich-vu">Play & Camera</button>
         <button type="button" data-vapp-open="#wifi">Internet Wi-Fi</button>
-        <button type="button" data-vapp-open="#combo">Tự chọn gói combo</button>
+        <button type="button" data-vapp-open="#combo">Tự chọn combo</button>
         <button type="button" data-vapp-open="#chon-sim">Chọn gói</button>
         <button type="button" data-vapp-open="#accInstall">Lắp đặt</button>
-        <button type="button" data-vapp-go="consult" data-vapp-book>Lịch hẹn với Phương Nam</button>
+        <button type="button" data-vapp-go="consult" data-vapp-book>Lịch hẹn</button>
         <button type="button" data-vapp-go="consult">Báo hỏng, sửa chữa</button>
         <button type="button" class="js-cart-open" data-vapp-cart>Giỏ hàng của anh/chị</button>
       </nav>
@@ -10036,12 +10061,12 @@ body.vapp-open .vapp-slot .filter-panel{display:block!important}
             <p>Nhân viên kinh doanh FPT</p>
             <label for="vappTopic" style="display:block;text-align:left;font-size:13px;font-weight:800;color:var(--navy);margin-top:14px">Anh/chị cần tư vấn điều gì?</label>
             <select id="vappTopic">
-              <option>Gói Internet / FPT Play FPT</option>
-              <option>Internet Wi-Fi cho nhà</option>
-              <option>Truyền hình FPT Play</option>
-              <option>Camera FPT</option>
-              <option>Combo Internet + Play + camera</option>
-              <option>Lắp đặt / khảo sát vị trí</option>
+              <option value="Gói Internet / FPT Play FPT">Gói Internet / Play</option>
+              <option value="Internet Wi-Fi cho nhà">Internet Wi-Fi</option>
+              <option value="Truyền hình FPT Play">Truyền hình Play</option>
+              <option value="Camera FPT">Camera</option>
+              <option value="Combo Internet + FPT Play + camera">Combo Internet + Play + Camera</option>
+              <option value="Lắp đặt / khảo sát vị trí">Lắp đặt / khảo sát</option>
               <option>Việc khác</option>
             </select>
             <div id="vappTopicOtherWrap" hidden>
@@ -10280,12 +10305,12 @@ body.vapp-open .vapp-slot .filter-panel{display:block!important}
             <div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><span class="tx"><b>Lịch hẹn với Phương Nam</b><p>Anh/chị chọn ngày tiện nhất.<br>Gửi cho Phương Nam, Phương Nam liên hệ lại.</p></span></div>
             <label for="vappBookTopic">Hẹn việc gì?</label>
             <select id="vappBookTopic">
-              <option>Gói Internet / FPT Play FPT</option>
-              <option>Internet Wi-Fi cho nhà</option>
-              <option>Truyền hình FPT Play</option>
-              <option>Camera FPT</option>
-              <option>Combo Internet + Play + camera</option>
-              <option>Lắp đặt / khảo sát vị trí</option>
+              <option value="Gói Internet / FPT Play FPT">Gói Internet / Play</option>
+              <option value="Internet Wi-Fi cho nhà">Internet Wi-Fi</option>
+              <option value="Truyền hình FPT Play">Truyền hình Play</option>
+              <option value="Camera FPT">Camera</option>
+              <option value="Combo Internet + FPT Play + camera">Combo Internet + Play + Camera</option>
+              <option value="Lắp đặt / khảo sát vị trí">Lắp đặt / khảo sát</option>
               <option>Việc khác</option>
             </select>
             <label>Ngày hẹn</label>
@@ -17256,5 +17281,257 @@ main img,.vapp-screen img,.svc-sheet img,.internal-view img{
  main #kho-so .sim{min-width:0}
 }
 </style>
+<style id="menu-lien-ba-gach-mot-dong-trong-mo-20261229">
+/* ===== Menu liền nút ba gạch, đề mục một dòng, nền trong mờ +
+   nút chọn sổ xuống một dòng + Chọn gói/cộng trừ nhỏ lại +
+   Đặt nhanh 4 nút một hàng sát phải + KPI bỏ chữ Kế hoạch
+   (anh thử máy thật 29/12/2026, sáu ảnh chụp):
+   1) Menu App trước bị khóa nửa màn hình (54%) nên đề mục dài
+      rớt hai dòng và panel nằm rời dưới đầu App. Nay panel neo
+      sát ngay dưới đầu App, mép phải thẳng mép nút ba gạch,
+      bề ngang tự giãn theo đề mục dài nhất (max-content),
+      đề mục bắt buộc một dòng, nền trắng trong mờ kính mờ.
+      Nhãn rút gọn không đổi nghĩa: Tự chọn combo, Lịch hẹn.
+   2) Ô chọn tư vấn/lịch hẹn bỏ bảng chọn gốc của máy (chữ to,
+      lựa chọn rớt hai dòng): nút sổ xuống riêng trong trang,
+      bảng chọn tự bung bề ngang theo dòng dài nhất, mỗi lựa
+      chọn một dòng chữ nhỏ vừa điện thoại, nền trong mờ như
+      menu. Nhãn hiển thị rút gọn (bỏ FPT, bỏ "cho nhà/vị trí")
+      nhưng giá trị gửi đi giữ nguyên câu đầy đủ.
+   3) Thẻ combo Web điện thoại: nút Chọn gói một dòng nhỏ lại
+      vừa thẻ, cụm cộng/trừ thu nhỏ canh giữa, giá một dòng.
+   4) Đặt nhanh hạn dùng: 30 ngày, 90 ngày, 6 tháng, 1 năm
+      cùng một hàng, dồn sát phía phải, chữ nhỏ vừa máy hẹp.
+   5) KPI: nhãn chỉ còn Gói Internet và Fiber, một dòng. */
+/* --- 1) Menu App --- */
+.vapp-menu{
+ left:auto!important;right:12px!important;
+ top:calc(clamp(92px,26vw,108px) + 4px)!important;
+ width:max-content!important;
+ min-width:min(228px,calc(100% - 20px));
+ max-width:calc(100% - 16px)!important;
+ padding:6px!important;border-radius:16px!important;
+ background:linear-gradient(165deg,rgba(255,255,255,.84),rgba(255,243,229,.78))!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.5);
+ backdrop-filter:blur(16px) saturate(1.5);
+ border:1px solid rgba(243,112,33,.38)!important;
+ box-shadow:0 18px 38px rgba(154,61,0,.26)!important}
+.vapp-menu button{
+ display:flex!important;align-items:center;gap:9px;
+ width:100%;min-height:44px!important;
+ padding:7px 12px!important;border-radius:11px!important;
+ font-size:13.5px!important;line-height:1.3;font-weight:700;
+ white-space:nowrap!important;text-wrap:nowrap;
+ color:var(--navy)!important;text-shadow:none!important;
+ border-bottom:1px solid rgba(243,112,33,.16)!important}
+.vapp-menu button:last-child{border-bottom:0!important}
+.vapp-menu button:hover,.vapp-menu button:focus-visible{
+ background:rgba(255,255,255,.78)!important;color:var(--navy)!important}
+.vapp-menu .mi{width:30px!important;height:30px!important;flex:0 0 auto}
+.vapp-menu .mi svg{width:17px;height:17px}
+.vapp-menu .cart-menu-tx{white-space:nowrap}
+/* --- 2) Nút chọn sổ xuống riêng, một dòng --- */
+.sel1-wrap{position:relative;display:block;width:100%;margin-top:6px}
+.sel1-wrap select.sel1-native{position:absolute;inset:0;width:100%;
+ height:100%;opacity:0;pointer-events:none;margin:0}
+.sel1-btn{display:flex;align-items:center;gap:8px;width:100%;
+ min-height:44px;padding:10px 12px;border-radius:11px;
+ border:1.5px solid var(--line);background:#fff;color:var(--ink);
+ font:inherit;font-size:13.5px;font-weight:700;text-align:left;
+ cursor:pointer;white-space:nowrap}
+.sel1-btn .sel1-tx{flex:1;min-width:0;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.sel1-btn .sel1-chev{flex:0 0 auto;width:26px;height:26px;
+ display:grid;place-items:center;border-radius:8px;
+ background:var(--pale,#ffeedd);color:var(--blue,#e85d04);
+ font-size:14px;line-height:1;transition:transform .18s ease}
+.sel1-wrap.open .sel1-chev{transform:rotate(180deg)}
+.sel1-btn:focus-visible{outline:2px solid rgba(243,112,33,.55);
+ outline-offset:1px}
+.sel1-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:70;
+ width:max-content;min-width:100%;
+ max-width:min(330px,calc(100vw - 52px));
+ padding:5px;border-radius:14px;
+ background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,244,230,.88));
+ -webkit-backdrop-filter:blur(14px) saturate(1.4);
+ backdrop-filter:blur(14px) saturate(1.4);
+ border:1px solid rgba(243,112,33,.35);
+ box-shadow:0 18px 38px rgba(154,61,0,.24)}
+.sel1-menu[hidden]{display:none}
+.sel1-opt{display:flex;align-items:center;gap:10px;width:100%;
+ border:0;background:transparent;text-align:left;cursor:pointer;
+ padding:11px 12px;border-radius:10px;color:var(--ink);
+ font:inherit;font-weight:700;line-height:1.3;min-height:44px;
+ font-size:clamp(12.5px,3.8vw,13.5px);white-space:nowrap}
+.sel1-opt:hover,.sel1-opt:focus-visible{
+ background:rgba(255,255,255,.85);outline:none}
+.sel1-opt .sel1-tx{flex:1;min-width:0;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.sel1-radio{flex:0 0 auto;width:19px;height:19px;border-radius:50%;
+ border:2px solid #d8c3b2;background:#fff;position:relative}
+.sel1-opt.on{color:var(--navy)}
+.sel1-opt.on .sel1-radio{border-color:var(--blue,#e85d04)}
+.sel1-opt.on .sel1-radio::after{content:"";position:absolute;
+ inset:3px;border-radius:50%;background:var(--blue,#e85d04)}
+/* Chọn gói theo nhu cầu: bảng sổ tự bung theo dòng dài nhất */
+#chon-sim .quiz-menu{right:auto;min-width:100%;width:max-content;
+ max-width:min(330px,calc(100vw - 52px));
+ background:rgba(255,255,255,.94);
+ -webkit-backdrop-filter:blur(12px) saturate(1.35);
+ backdrop-filter:blur(12px) saturate(1.35)}
+#chon-sim .quiz-opt{font-size:clamp(12.5px,3.8vw,14px);
+ white-space:nowrap!important}
+#chon-sim .quiz-sel{white-space:nowrap!important}
+/* --- 3) Chọn gói + cộng/trừ nhỏ lại, một dòng --- */
+#combo .citem .pick,#combo .lineitem .pick,.citem .pick{
+ white-space:nowrap!important;text-wrap:nowrap;
+ font-size:clamp(11.5px,3.4vw,12.5px)!important;
+ padding:7px 12px!important;min-height:34px!important;
+ width:fit-content!important;max-width:100%;
+ letter-spacing:0!important;margin-left:auto;margin-right:auto}
+#combo .citem .qty,.citem .qty{
+ width:max-content;max-width:100%;align-self:center;
+ margin:8px auto 7px}
+#combo .citem .qty button,.citem .qty button{
+ width:28px;min-width:28px;height:30px;min-height:30px;
+ font-size:15px;padding:0}
+#combo .citem .qty span,.citem .qty span{
+ min-width:26px;font-size:13px;text-align:center}
+#combo .citem .p{white-space:nowrap!important;text-wrap:nowrap;
+ overflow:hidden;max-width:100%;
+ font-size:clamp(11px,3.3vw,12.5px)}
+#combo .citem .p b{font-size:clamp(14px,4.4vw,17px)}
+.vapp-slot #combo .citem .pick{flex:1 1 0;min-width:0;
+ margin-left:0;margin-right:0;padding:7px 6px!important}
+.vapp-slot #combo .app-pack-row .qty{margin:0}
+.vapp-slot #combo .citem .qty button{
+ width:26px;min-width:26px;height:30px;min-height:30px}
+#wifi .wifi .row button,#wifi .wifi .row a{
+ white-space:nowrap!important;text-wrap:nowrap;
+ font-size:clamp(11.5px,3.4vw,12.5px)!important;
+ padding:7px 10px!important;min-height:34px!important}
+/* --- 4) Đặt nhanh: 4 nút một hàng, dồn sát phải --- */
+.internal-view .presets,.presets{
+ display:flex;flex-wrap:nowrap!important;align-items:center;
+ justify-content:flex-end;gap:6px;overflow:visible;
+ margin-top:12px}
+.presets>span{margin-right:auto;white-space:nowrap;
+ font-size:clamp(11.5px,3.4vw,13px)}
+.presets button{flex:0 1 auto;white-space:nowrap;
+ font-size:clamp(11px,3.3vw,13px);line-height:1.25;
+ padding:7px clamp(6px,2vw,12px);min-height:36px}
+/* --- 5) KPI + menu nội bộ/mục Web: nhãn một dòng --- */
+#kpiBox label{white-space:nowrap}
+@media(max-width:760px){
+ .internal-title a{white-space:nowrap!important;
+  font-size:clamp(10.5px,3.1vw,12.5px)!important}
+ .tabs .tab{white-space:nowrap!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .sel1-btn .sel1-chev{transition:none}}
+</style>
+<script>
+(function(){
+ /* Menu App neo sát dưới đầu App, thẳng mép nút ba gạch:
+    đo đúng chiều cao đầu App trên từng máy rồi đặt panel
+    ngay dưới, không rời, không chồng logo/slogan. */
+ var head=document.querySelector('.vapp-head'),
+     menu=document.getElementById('vappMenu'),
+     burger=document.getElementById('vappBurger');
+ function placeMenu(){
+  if(!head||!menu)return;
+  menu.style.setProperty('top',(head.offsetHeight+4)+'px','important');
+ }
+ placeMenu();
+ window.addEventListener('resize',placeMenu);
+ window.addEventListener('orientationchange',placeMenu);
+ if(burger)burger.addEventListener('click',placeMenu,true);
+ if(document.fonts&&document.fonts.ready)
+  document.fonts.ready.then(placeMenu);
+
+ /* Ô chọn tư vấn/lịch hẹn: nút sổ xuống riêng trong trang
+    thay bảng chọn gốc của máy. Mỗi lựa chọn một dòng, bảng
+    tự bung bề ngang theo dòng dài nhất, chữ nhỏ vừa điện
+    thoại. Giá trị gửi đi vẫn là câu đầy đủ trong value. */
+ function buildSel1(sel){
+  if(!sel||sel.classList.contains('sel1-native'))return;
+  var wrap=document.createElement('span');
+  wrap.className='sel1-wrap';
+  sel.parentNode.insertBefore(wrap,sel);
+  wrap.appendChild(sel);
+  sel.classList.add('sel1-native');
+  sel.setAttribute('tabindex','-1');
+  sel.setAttribute('aria-hidden','true');
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='sel1-btn';
+  btn.setAttribute('aria-haspopup','listbox');
+  btn.setAttribute('aria-expanded','false');
+  var lab=document.querySelector('label[for="'+sel.id+'"]');
+  if(lab)btn.setAttribute('aria-label',lab.textContent.trim());
+  btn.innerHTML='<span class="sel1-tx"></span>'+
+   '<span class="sel1-chev" aria-hidden="true">▾</span>';
+  var panel=document.createElement('span');
+  panel.className='sel1-menu';panel.hidden=true;
+  panel.setAttribute('role','listbox');
+  Array.prototype.forEach.call(sel.options,function(o){
+   var b=document.createElement('button');
+   b.type='button';b.className='sel1-opt';
+   b.setAttribute('role','option');
+   b.dataset.value=o.value;
+   b.innerHTML='<span class="sel1-tx"></span>'+
+    '<span class="sel1-radio" aria-hidden="true"></span>';
+   b.querySelector('.sel1-tx').textContent=o.textContent.trim();
+   b.addEventListener('click',function(){
+    sel.value=o.value;
+    sel.dispatchEvent(new Event('change',{bubbles:true}));
+    close();btn.focus();
+   });
+   panel.appendChild(b);
+  });
+  wrap.appendChild(btn);wrap.appendChild(panel);
+  function sync(){
+   var o=sel.options[sel.selectedIndex];
+   btn.querySelector('.sel1-tx').textContent=
+    o?o.textContent.trim():'';
+   panel.querySelectorAll('.sel1-opt').forEach(function(b){
+    var on=b.dataset.value===sel.value;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+   });
+  }
+  function close(){
+   wrap.classList.remove('open');panel.hidden=true;
+   btn.setAttribute('aria-expanded','false');
+  }
+  function toggle(){
+   var willOpen=panel.hidden;
+   document.querySelectorAll('.sel1-wrap.open').forEach(
+    function(w){
+     if(w!==wrap){w.classList.remove('open');
+      var p=w.querySelector('.sel1-menu');if(p)p.hidden=true;
+      var bb=w.querySelector('.sel1-btn');
+      if(bb)bb.setAttribute('aria-expanded','false');}
+    });
+   wrap.classList.toggle('open',willOpen);
+   panel.hidden=!willOpen;
+   btn.setAttribute('aria-expanded',willOpen?'true':'false');
+  }
+  btn.addEventListener('click',toggle);
+  btn.addEventListener('keydown',function(e){
+   if(e.key==='Escape')close();
+  });
+  document.addEventListener('click',function(e){
+   if(!wrap.contains(e.target))close();
+  });
+  if(lab)lab.addEventListener('click',function(e){
+   e.preventDefault();toggle();
+  });
+  sel.addEventListener('change',sync);
+  sync();
+ }
+ buildSel1(document.getElementById('vappTopic'));
+ buildSel1(document.getElementById('vappBookTopic'));
+})();
+</script>
 </body>
 </html>
