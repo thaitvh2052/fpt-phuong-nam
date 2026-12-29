@@ -4198,8 +4198,8 @@ footer.foot-simple .foot-mai-photo-link:focus-visible{
   <div class="field" id="kpiRange" style="display:none">
    <label>Từ ngày — đến ngày</label>
    <div class="kpi-range-row"><input type="date" id="kpiFrom" aria-label="Từ ngày"><input type="date" id="kpiTo" aria-label="Đến ngày"></div></div>
-  <div class="field"><label for="kpiPlanSim">Gói Internet</label><input type="number" id="kpiPlanSim" value="100" min="0"></div>
-  <div class="field"><label for="kpiPlanFiber">Fiber</label><input type="number" id="kpiPlanFiber" value="50" min="0"></div>
+  <div class="field kpi-plan"><label for="kpiPlanSim">Gói Internet</label><input type="number" id="kpiPlanSim" value="100" min="0"></div>
+  <div class="field kpi-plan"><label for="kpiPlanFiber">Fiber</label><input type="number" id="kpiPlanFiber" value="50" min="0"></div>
   <div class="field wide"><label for="kpiFile">Tải file Excel bán hàng <span class="kpi-file-cols">(cột: Ngày | Loại | Số lượng)</span></label><input type="file" id="kpiFile" accept=".xlsx,.xls,.csv"></div>
   </div>
   <div id="kpiOut" style="margin-top:16px"></div>
@@ -10098,7 +10098,7 @@ body.vapp-open .vapp-slot .filter-panel{display:block!important}
           <div class="vapp-card"><div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 12.6 3.8 4.2M17.6 12.6l2.6-8.4"/><circle cx="3.6" cy="3.4" r="1.2"/><circle cx="20.4" cy="3.4" r="1.2"/><path d="M8.2 8.6a5.4 5.4 0 0 1 7.6 0M9.7 10.7a3.2 3.2 0 0 1 4.6 0"/><circle cx="12" cy="12.2" r=".9" fill="currentColor" stroke="none"/><rect x="2.6" y="14.2" width="18.8" height="7" rx="2.4"/><path d="M6.4 19h.01M10 19h.01M14.2 19h4.6"/></svg></span><span class="tx"><b>Tự chọn gói combo</b><p>Ghép Internet, FPT Play, camera theo nhu cầu nhà mình, xem tổng phí ngay.</p></span></div><button class="vapp-btn solid" type="button" data-vapp-open="#combo">Tự chọn combo</button></div>
           <div class="vapp-card"><div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span><span class="tx"><b>Lắp đặt</b><p>Quy trình 4 bước, mở bản đồ gửi vị trí.</p></span></div><button class="vapp-btn solid" type="button" data-vapp-open="#accInstall">Xem quy trình lắp đặt</button></div>
           <div class="vapp-card"><div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span class="tx"><b>Chọn gói theo nhu cầu</b><p>Sổ xuống chọn 3 dòng, Phương Nam gợi ý nhóm gói Internet hợp với anh/chị.</p></span></div><button class="vapp-btn solid" type="button" data-vapp-open="#chon-sim">Chọn gói</button></div>
-          <div class="vapp-card"><div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><span class="tx"><b>Lịch hẹn với Phương Nam</b><p>Anh/chị chọn ngày tiện nhất.<br>Gửi cho Phương Nam, Phương Nam liên hệ lại.</p></span></div><button class="vapp-btn solid" type="button" data-vapp-go="consult" data-vapp-book>Đặt lịch hẹn</button></div>
+          <div class="vapp-card"><div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><span class="tx"><b>Lịch hẹn</b><p>Anh/chị chọn ngày tiện nhất.<br>Gửi cho Phương Nam, Phương Nam liên hệ lại.</p></span></div><button class="vapp-btn solid" type="button" data-vapp-go="consult" data-vapp-book>Đặt lịch hẹn</button></div>
           <div class="vapp-card"><div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="10.2" y="13" width="3.6" height="3.8" rx="1.2" fill="#f2b183"/><path d="M3.2 21.8c.7-3.9 4.1-6 8.8-6s8.1 2.1 8.8 6Z" fill="#ff7a1a"/><path d="M9.1 16h5.8l-2.9 3.4Z" fill="#f59e0b"/><circle cx="6.4" cy="9.7" r="1.5" fill="#ffd0a3"/><circle cx="17.6" cy="9.7" r="1.5" fill="#ffd0a3"/><ellipse cx="12" cy="9.3" rx="5.6" ry="5.9" fill="#ffd9b3"/><path d="M6.3 9.5C5.9 5.2 8.4 2.7 12 2.7s6.1 2.5 5.7 6.8c-.9-2.6-2.7-3.8-5.7-3.8s-4.8 1.2-5.7 3.8Z" fill="#4a3428"/><path d="M8.6 8.6c.6-.35 1.4-.35 1.9 0M13.5 8.6c.6-.35 1.4-.35 1.9 0" fill="none" stroke="#4a3428" stroke-width=".85" stroke-linecap="round"/><circle cx="9.6" cy="10.2" r=".78" fill="#4a3428"/><circle cx="14.4" cy="10.2" r=".78" fill="#4a3428"/><circle cx="9.85" cy="9.95" r=".24" fill="#fff"/><circle cx="14.65" cy="9.95" r=".24" fill="#fff"/><path d="M12.1 10.8c.25.6.05 1-.45 1.35" fill="none" stroke="#d98a4b" stroke-width=".85" stroke-linecap="round"/><ellipse cx="8.1" cy="12.3" rx="1.1" ry=".62" fill="#fb923c" opacity=".5"/><ellipse cx="15.9" cy="12.3" rx="1.1" ry=".62" fill="#fb923c" opacity=".5"/><path d="M10.2 12.75c.55 1.05 3.05 1.05 3.6 0" fill="none" stroke="#b45309" stroke-width=".95" stroke-linecap="round"/></svg></span><span class="tx"><b>Báo hỏng, sửa chữa</b><p>Mất mạng, Wi-Fi yếu, lỗi FPT Play/camera. Vị trí của tôi nằm trong mục này để gửi tọa độ cho Phương Nam.</p></span></div><button class="vapp-btn solid vapp-svc-loc" type="button">Báo hỏng, gửi vị trí</button></div>
           <div class="vapp-card"><div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><circle cx="8.3" cy="11.5" r="1.05" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.7" cy="11.5" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="tx"><b>Tư vấn với Phương Nam</b><p>Gọi hoặc nhắn 0915 460 249, Phương Nam tư vấn gói Internet, Internet, FPT Play, camera.</p></span></div><button class="vapp-btn solid" type="button" data-vapp-go="consult">Tư vấn với Phương Nam</button></div>
           <div class="vapp-card"><b>Giỏ hàng của anh/chị</b><p id="vappCartInfo">Chưa chọn gói nào. Chọn gói hoặc gói Wi-Fi rồi gửi cho Phương Nam.</p><button class="vapp-btn ghost js-cart-open" type="button" data-vapp-cart>Mở giỏ hàng</button></div>
@@ -10356,7 +10356,7 @@ body.vapp-open .vapp-slot .filter-panel{display:block!important}
           </div>
 
           <div class="vapp-card vapp-book" id="vappBookCard">
-            <div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><span class="tx"><b>Lịch hẹn với Phương Nam</b><p>Anh/chị chọn ngày tiện nhất.<br>Gửi cho Phương Nam, Phương Nam liên hệ lại.</p></span></div>
+            <div class="vapp-svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><span class="tx"><b>Lịch hẹn</b><p>Anh/chị chọn ngày tiện nhất.<br>Gửi cho Phương Nam, Phương Nam liên hệ lại.</p></span></div>
             <label for="vappBookTopic">Hẹn việc gì?</label>
             <select id="vappBookTopic">
               <option value="Gói Internet / FPT Play FPT">Gói Internet / Play</option>
@@ -17819,5 +17819,68 @@ main img,.vapp-screen img,.svc-sheet img,.internal-view img{
  });
 })();
 </script>
+<style id="lich-hen-mot-dong-kiem-chat-20261229">
+/* ===== Lịch hẹn một dòng, kiểm chặt menu App (anh 29/12/2026:
+   "chỗ lịch hẹn ... bỏ đi chữ với ... còn để lịch hẹn thôi",
+   chữ không được nhảy xuống từng chữ một dòng). Thẻ Dịch vụ
+   và khung đặt lịch trong App nay chỉ còn "Lịch hẹn" như menu
+   ba gạch và ô Trang chủ. Lớp khóa cuối này giữ mọi đề mục
+   menu, tiêu đề thẻ Dịch vụ/Tư vấn/Lịch hẹn và nút bấm trong
+   App trên đúng một dòng ở mọi bề ngang máy: chữ tự co nhỏ
+   theo máy hẹp (clamp theo vw) thay vì rớt dòng, cột chữ
+   flex:1 min-width:0 để không bị bóp thành cột hẹp từng chữ. */
+.vapp-menu button,.vapp-nav button{white-space:nowrap!important}
+.vapp-svc .tx{flex:1 1 auto;min-width:0}
+.vapp-svc .tx b,.vapp-card>b,.vapp-book .tx b{
+ white-space:nowrap!important;text-wrap:nowrap;
+ font-size:clamp(11.5px,3.7vw,15.5px)!important;
+ letter-spacing:-.01em;line-height:1.35}
+.vapp-card .vapp-btn{white-space:nowrap!important;text-wrap:nowrap;
+ font-size:clamp(12.5px,3.9vw,15px)!important}
+[data-vapp-page="home"] .vapp-grid-icons>button{
+ white-space:nowrap!important}
+</style>
+<style id="kpi-ke-hoach-mot-hang-20261229">
+/* ===== KPI nội bộ: hai ô kế hoạch một hàng, không nhảy dòng
+   (anh 29/12/2026: "kế hoạch SIM với kế hoạch fiber nó bị
+   nhảy hàng... các ô nó bị nhảy dòng"). Đo trên bản thật:
+   điện thoại hai ô đã cạnh nhau, nhưng khổ rộng hơn (máy
+   tính / App mở rộng) ô Xem theo chỉ chiếm nửa hàng nên ô
+   Gói Internet nhảy lên cạnh Xem theo, còn Fiber rớt xuống
+   hàng riêng một mình; bật "Từ ngày đến ngày" lại đổi hàng
+   lần nữa. Nay khóa lưới KPI ở mọi bề ngang: Xem theo trọn
+   một hàng, Từ–đến ngày (khi hiện) trọn một hàng, hai ô kế
+   hoạch Gói Internet + Fiber luôn cạnh nhau đúng một hàng
+   bằng nhau, nhãn một dòng, ô nhập cùng chiều cao; nhãn
+   Tải file Excel co chữ tại chỗ cho vừa một dòng thay vì
+   rớt phần "(cột: ...)" xuống dòng hai trên điện thoại. */
+#kpiBox .formgrid{display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:0 10px;align-items:start}
+#kpiBox .formgrid>.field:first-child,
+#kpiBox #kpiRange{grid-column:1/-1!important}
+#kpiBox .field.kpi-plan{grid-column:auto!important;
+ min-width:0;max-width:100%}
+#kpiBox .field label{white-space:nowrap!important;
+ text-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;
+ line-height:1.35;min-height:1.35em}
+#kpiBox .field.kpi-plan label{
+ font-size:clamp(12px,3.6vw,13.5px)}
+#kpiBox .field input,#kpiBox .field select{
+ width:100%;min-width:0;max-width:100%;min-height:48px}
+#kpiBox .field.wide label{
+ font-size:clamp(9.5px,3vw,13.5px);letter-spacing:-.01em}
+#kpiBox .kpi-file-cols{display:inline!important;
+ margin-top:0;font-size:inherit;font-weight:700;
+ color:var(--mut)}
+#kpiBox .kpi-range-row{display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#kpiOut p{white-space:nowrap!important;text-wrap:nowrap;
+ overflow:hidden;text-overflow:ellipsis;
+ font-size:clamp(12px,3.6vw,15px)}
+@media(max-width:760px){
+ #kpiBox .field input,#kpiBox .field select{min-height:50px}
+}
+</style>
 </body>
 </html>
